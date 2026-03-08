@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Women's Day 💕</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink-deep: #c0526f;
+      --pink-mid: #e8789a;
+      --gold: #c9956b;
+      --text-dark: #3a1a24;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #fff0f4 0%, #fde0ea 40%, #fbc8d8 100%);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Floating emojis */
+    .floaties {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .floaty {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.65; }
+      90%  { opacity: 0.45; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Page layout */
+    .container {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 10px;
+    }
+
+    .ribbon {
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      font-size: 0.7rem;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeDown 1s ease 0.3s forwards;
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 11vw, 6rem);
+      font-weight: 300;
+      color: var(--pink-deep);
+      line-height: 1;
+      text-align: center;
+      opacity: 0;
+      animation: fadeDown 1s ease 0.6s forwards;
+    }
+    .title em { font-style: italic; color: var(--gold); }
+
+    .divider {
+      margin: 8px 0 4px;
+      font-size: 1.4rem;
+      letter-spacing: 0.5rem;
+      opacity: 0;
+      animation: fadeDown 1s ease 0.9s forwards;
+    }
+
+    /* ── ENVELOPE ── */
+    .envelope-wrap {
+      margin-top: 24px;
+      opacity: 0;
+      animation: fadeUp 1.2s ease 1.3s forwards;
+      width: min(380px, 92vw);
+      position: relative;
+    }
+
+    .envelope {
+      width: 100%;
+      position: relative;
+      cursor: pointer;
+      /* perspective for flap flip */
+      perspective: 900px;
+    }
+
+    /* ---- closed lid (triangle flap) ---- */
+    .env-flap {
+      width: 100%;
+      height: 0;
+      border-left:  50% solid transparent;
+      border-right: 50% solid transparent;
+      border-top: calc(min(380px, 92vw) * 0.38) solid #f2b4ca;
+      position: absolute;
+      top: 0; left: 0;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.4,0,0.2,1);
+      z-index: 20;
+      filter: drop-shadow(0 3px 5px rgba(192,82,111,0.15));
+    }
+
+    /* seal */
+    .env-seal {
+      position: absolute;
+      top: calc(min(380px, 92vw) * 0.2);
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 1.8rem;
+      z-index: 21;
+      transition: opacity 0.35s, transform 0.35s;
+      pointer-events: none;
+    }
+
+    /* tap hint */
+    .env-hint {
+      position: absolute;
+      bottom: 14px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.63rem;
+      letter-spacing: 0.28em;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+      z-index: 22;
+      transition: opacity 0.4s;
+    }
+
+    /* ---- envelope body ---- */
+    .env-body {
+      width: 100%;
+      /* tall enough to hold the letter content */
+      min-height: 260px;
+      background: linear-gradient(160deg, #fad4e2, #f0a8bf);
+      border-radius: 4px 4px 16px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(192,82,111,0.22), 0 2px 8px rgba(192,82,111,0.1);
+      transition: box-shadow 0.3s;
+    }
+
+    /* V fold lines */
+    .env-body::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top right, rgba(200,90,120,0.15) 50%, transparent 50%),
+        linear-gradient(to top left,  rgba(200,90,120,0.15) 50%, transparent 50%);
+      background-size: 50% 48%, 50% 48%;
+      background-position: left bottom, right bottom;
+      background-repeat: no-repeat;
+      pointer-events: none;
+    }
+
+    /* ---- letter INSIDE the body ---- */
+    .letter {
+      position: absolute;
+      /* starts hidden below the visible area */
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%) translateY(100%);
+      width: 88%;
+      /* max height so it stays inside envelope with scroll */
+      max-height: calc(100% - 16px);
+      background: rgba(255,255,255,0.94);
+      border-radius: 10px 10px 0 0;
+      padding: 20px 14px 20px 20px;
+      box-shadow: 0 -4px 18px rgba(192,82,111,0.1);
+      display: flex;
+      gap: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        transform 0.85s cubic-bezier(0.34,1.3,0.64,1) 0.3s,
+        opacity   0.5s ease 0.3s;
+      z-index: 5;
+    }
+
+    /* scrollable text column */
+    .letter-text {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 10px;
+      /* custom thin pink scrollbar */
+      scrollbar-width: thin;
+      scrollbar-color: var(--pink-mid) #fde0ea;
+    }
+    .letter-text::-webkit-scrollbar { width: 5px; }
+    .letter-text::-webkit-scrollbar-track { background: #fde0ea; border-radius: 10px; }
+    .letter-text::-webkit-scrollbar-thumb { background: var(--pink-mid); border-radius: 10px; }
+
+    .letter-text p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.95rem, 3vw, 1.12rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-dark);
+    }
+
+    .letter-text .sig {
+      margin-top: 14px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.63rem;
+      letter-spacing: 0.25em;
+      color: var(--pink-deep);
+      text-transform: uppercase;
+      font-style: normal;
+    }
+
+    .music-btn {
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--pink-deep), var(--pink-mid));
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 10px 24px;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.73rem;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(192,82,111,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .music-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 22px rgba(192,82,111,0.4);
+    }
+
+    /* open states */
+    .envelope.open .env-flap {
+      transform: rotateX(-180deg);
+    }
+    .envelope.open .env-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.4);
+    }
+    .envelope.open .env-hint { opacity: 0; pointer-events: none; }
+    .envelope.open .letter {
+      transform: translateX(-50%) translateY(0%);
+      opacity: 1;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #audio { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="floaties" id="floaties"></div>
+
+  <div class="container">
+    <div class="ribbon">8th March · Women's Day</div>
+    <div class="title">Happy <em>Women's</em><br>Day</div>
+    <div class="divider">🌸 🌷 🌸</div>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+
+        <!-- Flap sits on top -->
+        <div class="env-flap"></div>
+        <div class="env-seal">💌</div>
+        <div class="env-hint">tap to open</div>
+
+        <!-- Body contains the letter -->
+        <div class="env-body">
+          <div class="letter" id="letter">
+            <div class="letter-text">
+              <p>
+                I don't need a special reason to think about you 
+                you're already on my mind more than you know.
+                We haven't met yet but somehow you've found a way
+                into my heart and I just feel it. I want to know you more
+                and I want to build something real with you.
+                Not just today or tomorrow  but forever.
+                And on a day like today where we celebrate women
+                who are special and rare I want you to know
+                that you are exactly that to me. 💕
+              </p>
+              <div class="sig">Happy Women's Day, Babra</div>
+              <button class="music-btn" onclick="toggleMusic(event)">
+                <span id="btnIcon">🎶</span>
+                <span id="btnText">Play Song</span>
+                </button>
+              </div>
+              </div>
+            </div>
+
+            </div>
+          </div>
+
+          <style>
+            .music-btn { justify-content: center; }
+          </style>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <audio id="audio" loop>
+    <source src="nitangoja.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <script>
+    // Floating emojis
+    const emojis = ['💕','🌸','💗','🌷','💖','✨,💝','🌺','💓','🦋','💞'];
+    const floatContainer = document.getElementById('floaties');
+
+    function spawnFloaty() {
+      const el = document.createElement('span');
+      el.classList.add('floaty');
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (1 + Math.random() * 1.4) + 'rem';
+      const dur = 6 + Math.random() * 8;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = (Math.random() * 3) + 's';
+      floatContainer.appendChild(el);
+      setTimeout(() => el.remove(), (dur + 4) * 1000);
+    }
+
+    for (let i = 0; i < 18; i++) setTimeout(spawnFloaty, i * 350);
+    setInterval(spawnFloaty, 700);
+
+    // Envelope
+    let opened = false;
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+      document.getElementById('envelope').classList.add('open');
+    }
+
+    // Music
+    const audio = document.getElementById('audio');
+    let playing = false;
+
+    function toggleMusic(e) {
+      e.stopPropagation();
+      if (!playing) {
+        audio.play();
+        document.getElementById('btnIcon').textContent = '⏸';
+        document.getElementById('btnText').textContent = 'Pause Song';
+        playing = true;
+      } else {
+        audio.pause();
+        document.getElementById('btnIcon').textContent = '🎶';
+        document.getElementById('btnText').textContent = 'Play Song';
+        playing = false;
+      }
+    }
+  </script>
+</body>
+</html>
